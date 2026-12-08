@@ -104,4 +104,80 @@ public class KaijuServiceTests
         Assert.Equal(2, resultado.Count());
         _repositoryMock.Verify(r => r.GetAll(), Times.Once);
     }
+    [Fact]
+    public void Update_KaijuExistente_ActualizaSusDatos()
+    {
+        // Arrange
+        var kaiju = new Kaiju(1, "Godzilla", 120, 90000, "Alto");
+
+        _repositoryMock
+            .Setup(r => r.GetById(1))
+            .Returns(kaiju);
+
+        // Act
+        _service.Update(1, "Godzilla Final", 150, 95000, "Extremo");
+
+        // Assert
+        Assert.Equal("Godzilla Final", kaiju.Name);
+        Assert.Equal(150, kaiju.Height);
+        Assert.Equal(95000, kaiju.Weight);
+        Assert.Equal("Extremo", kaiju.ThreatLevel);
+
+        _repositoryMock.Verify(
+            r => r.Update(kaiju),
+            Times.Once);
+    }
+
+    [Fact]
+    public void Update_KaijuInexistente_LanzaExcepcion()
+    {
+        // Arrange
+        _repositoryMock
+            .Setup(r => r.GetById(99))
+            .Returns((Kaiju?)null);
+
+        // Act y Assert
+        Assert.Throws<InvalidOperationException>(
+            () => _service.Update(99, "Nuevo", 100, 50000, "Alto"));
+
+        _repositoryMock.Verify(
+            r => r.Update(It.IsAny<Kaiju>()),
+            Times.Never);
+    }
+
+    [Fact]
+    public void Delete_KaijuExistente_LoElimina()
+    {
+        // Arrange
+        var kaiju = new Kaiju(1, "Godzilla", 120, 90000, "Alto");
+
+        _repositoryMock
+            .Setup(r => r.GetById(1))
+            .Returns(kaiju);
+
+        // Act
+        _service.Delete(1);
+
+        // Assert
+        _repositoryMock.Verify(
+            r => r.Delete(1),
+            Times.Once);
+    }
+
+    [Fact]
+    public void Delete_KaijuInexistente_LanzaExcepcion()
+    {
+        // Arrange
+        _repositoryMock
+            .Setup(r => r.GetById(99))
+            .Returns((Kaiju?)null);
+
+        // Act y Assert
+        Assert.Throws<InvalidOperationException>(
+            () => _service.Delete(99));
+
+        _repositoryMock.Verify(
+            r => r.Delete(It.IsAny<int>()),
+            Times.Never);
+    }
 }

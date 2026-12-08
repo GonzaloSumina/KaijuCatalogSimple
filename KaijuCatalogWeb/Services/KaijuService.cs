@@ -1,4 +1,3 @@
-
 using KaijuCatalogWeb.Domain;
 using KaijuCatalogWeb.Repositories;
 
@@ -34,5 +33,33 @@ public class KaijuService
     public IEnumerable<Kaiju> GetAll()
     {
         return _repository.GetAll();
+    }
+
+    public void Update(
+        int id,
+        string name,
+        double height,
+        double weight,
+        string threatLevel)
+    {
+        var existing = FindById(id);
+
+        if (existing is null)
+            throw new InvalidOperationException(
+                "El Kaiju que intenta modificar no existe.");
+
+        existing.UpdateDetails(name, height, weight, threatLevel);
+	_repository.Update(existing);
+    }
+
+    public void Delete(int id)
+    {
+        var existing = FindById(id);
+
+        if (existing is null)
+            throw new InvalidOperationException(
+                "El Kaiju que intenta eliminar no existe.");
+
+        _repository.Delete(id);
     }
 }

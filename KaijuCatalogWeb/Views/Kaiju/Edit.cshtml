@@ -1,0 +1,44 @@
+@model KaijuCatalogWeb.Domain.Kaiju
+
+@{
+    ViewData["Title"] = "Editar Kaiju";
+}
+
+<h1>Editar Kaiju</h1>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="Edit" method="post">
+
+    <input type="hidden" asp-for="Id" />
+
+    <div class="mb-3">
+        <label asp-for="Name">Nombre</label>
+        <input asp-for="Name" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Height">Altura (m)</label>
+        <input asp-for="Height" type="number"
+               step="any" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Weight">Peso (t)</label>
+        <input asp-for="Weight" type="number"
+               step="any" class="form-control" />
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="ThreatLevel">Nivel de amenaza</label>
+        <input asp-for="ThreatLevel" class="form-control" />
+    </div>
+
+    <button type="submit" class="btn btn-primary">
+        Guardar cambios
+    </button>
+
+    <a asp-controller="Home" asp-action="Index">
+        Cancelar
+    </a>
+</form>

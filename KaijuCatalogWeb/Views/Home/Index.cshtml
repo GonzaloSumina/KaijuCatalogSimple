@@ -1,5 +1,4 @@
-﻿
-@model IEnumerable<KaijuCatalogWeb.Domain.Kaiju>
+﻿@model IEnumerable<KaijuCatalogWeb.Domain.Kaiju>
 
 @{
     ViewData["Title"] = "Catálogo de Kaijus";
@@ -8,7 +7,9 @@
 <h1>Catálogo de Kaijus</h1>
 
 <p>
-    <a asp-controller="Kaiju" asp-action="Create">Registrar nuevo Kaiju</a>
+    <a asp-controller="Kaiju" asp-action="Create">
+        Registrar nuevo Kaiju
+    </a>
 </p>
 
 @if (!Model.Any())
@@ -17,7 +18,7 @@
 }
 else
 {
-    <table>
+    <table class="table">
         <thead>
             <tr>
                 <th>ID</th>
@@ -25,6 +26,7 @@ else
                 <th>Altura (m)</th>
                 <th>Peso (t)</th>
                 <th>Amenaza</th>
+                <th>Acciones</th>
             </tr>
         </thead>
         <tbody>
@@ -36,6 +38,28 @@ else
                     <td>@kaiju.Height</td>
                     <td>@kaiju.Weight</td>
                     <td>@kaiju.ThreatLevel</td>
+                    <td>
+                        <a asp-controller="Kaiju"
+                           asp-action="Edit"
+                           asp-route-id="@kaiju.Id">
+                            Editar
+                        </a>
+
+                        <form asp-controller="Kaiju"
+                              asp-action="Delete"
+                              method="post"
+                              style="display:inline">
+
+                            <input type="hidden"
+                                   name="id"
+                                   value="@kaiju.Id" />
+
+                            <button type="submit"
+                                    onclick="return confirm('¿Seguro que deseas eliminar este Kaiju?')">
+                                Eliminar
+                            </button>
+                        </form>
+                    </td>
                 </tr>
             }
         </tbody>

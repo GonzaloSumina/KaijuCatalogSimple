@@ -1,4 +1,3 @@
-
 using KaijuCatalogWeb.Domain;
 
 namespace KaijuCatalogWeb.Repositories;
@@ -20,5 +19,21 @@ public class InMemoryKaijuRepository : IKaijuRepository
     public IEnumerable<Kaiju> GetAll()
     {
         return _kaijus;
+    }
+
+    public void Update(Kaiju kaiju)
+    {
+        var index = _kaijus.FindIndex(k => k.Id == kaiju.Id);
+
+        if (index >= 0)
+            _kaijus[index] = kaiju;
+    }
+
+    public void Delete(int id)
+    {
+        var kaiju = GetById(id);
+
+        if (kaiju is not null)
+            _kaijus.Remove(kaiju);
     }
 }

@@ -66,4 +66,43 @@ public class InMemoryKaijuRepositoryTests
         // Assert
         Assert.Empty(resultado);
     }
+    [Fact]
+    public void Update_KaijuExistente_ModificaSusDatos()
+    {
+        // Arrange
+        var repository = new InMemoryKaijuRepository();
+        var kaiju = new Kaiju(1, "Godzilla", 120, 90000, "Alto");
+
+        repository.Add(kaiju);
+
+        kaiju.UpdateDetails(
+            "Godzilla Final", 150, 95000, "Extremo");
+
+        // Act
+        repository.Update(kaiju);
+
+        // Assert
+        var resultado = repository.GetById(1);
+
+        Assert.NotNull(resultado);
+        Assert.Equal("Godzilla Final", resultado.Name);
+        Assert.Equal(150, resultado.Height);
+    }
+
+    [Fact]
+    public void Delete_KaijuExistente_LoElimina()
+    {
+        // Arrange
+        var repository = new InMemoryKaijuRepository();
+        var kaiju = new Kaiju(1, "Godzilla", 120, 90000, "Alto");
+
+        repository.Add(kaiju);
+
+        // Act
+        repository.Delete(1);
+
+        // Assert
+        Assert.Null(repository.GetById(1));
+        Assert.Empty(repository.GetAll());
+    }
 }
