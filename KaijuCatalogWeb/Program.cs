@@ -9,7 +9,9 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<KaijuDbContext>(options =>
-    options.UseSqlite("Data Source=kaijuarchive.db"));
+    options.UseSqlite(
+        builder.Configuration.GetConnectionString("KaijuDatabase")
+        ?? "Data Source=kaijuarchive.db"));
 
 builder.Services.AddScoped<IKaijuRepository, EfCoreKaijuRepository>();
 builder.Services.AddScoped<KaijuService>();
